@@ -1,0 +1,12 @@
+{
+  "name": "owls",
+  "version": "1.0.0",
+  "description": "Owls Cafe, A fullstack project Owl's Cafe is a full-stack web application built using React, Node.js, Express.js, and MongoDB to provide an interactive cafe management experience. It includes user authentication, real-time communication, file uploads, and database management.",
+  "license": "ISC",
+  "author": "Siddiqui Md Taha",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}

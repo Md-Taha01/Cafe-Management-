@@ -227,6 +227,7 @@ const menuDish = [
       { name: "Chicken Cheese Kabab", price: 139 },
       { name: "Mughlai Kabab", price: 139 },
       { name: "Chicken Malai Kabab (Owl Spcl.)", price: 169 },
+      { name: "Paratha", price: 30 },
     ],
   },
 

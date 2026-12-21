@@ -154,40 +154,40 @@ function CreateDish({ onBack }) {
   // DISH IMAGES (FRONTEND ONLY)
   // ==========================================
 
-  const handleImageSelection = (event) => {
-    const files = Array.from(event.target.files || []);
-    setImageError("");
+  // const handleImageSelection = (event) => {
+  //   const files = Array.from(event.target.files || []);
+  //   setImageError("");
 
-    if (!files.length) return;
+  //   if (!files.length) return;
 
-    const remainingSlots = 3 - dishImages.length;
-    if (remainingSlots <= 0) {
-      setImageError("You can add a maximum of 3 images.");
-      event.target.value = "";
-      return;
-    }
+  //   const remainingSlots = 3 - dishImages.length;
+  //   if (remainingSlots <= 0) {
+  //     setImageError("You can add a maximum of 3 images.");
+  //     event.target.value = "";
+  //     return;
+  //   }
 
-    const imageFiles = files.filter((file) => file.type.startsWith("image/"));
-    if (imageFiles.length !== files.length) {
-      setImageError("Please select image files only.");
-    }
+  //   const imageFiles = files.filter((file) => file.type.startsWith("image/"));
+  //   if (imageFiles.length !== files.length) {
+  //     setImageError("Please select image files only.");
+  //   }
 
-    const acceptedFiles = imageFiles.slice(0, remainingSlots);
-    if (imageFiles.length > remainingSlots) {
-      setImageError("Only 3 images are allowed. Extra images were skipped.");
-    }
+  //   const acceptedFiles = imageFiles.slice(0, remainingSlots);
+  //   if (imageFiles.length > remainingSlots) {
+  //     setImageError("Only 3 images are allowed. Extra images were skipped.");
+  //   }
 
-    setDishImages((previous) => [
-      ...previous,
-      ...acceptedFiles.map((file) => ({
-        file,
-        previewUrl: URL.createObjectURL(file),
-        id: `${file.name}-${file.lastModified}-${Math.random()}`,
-      })),
-    ]);
+  //   setDishImages((previous) => [
+  //     ...previous,
+  //     ...acceptedFiles.map((file) => ({
+  //       file,
+  //       previewUrl: URL.createObjectURL(file),
+  //       id: `${file.name}-${file.lastModified}-${Math.random()}`,
+  //     })),
+  //   ]);
 
-    event.target.value = "";
-  };
+  //   event.target.value = "";
+  // };
 
   const removeDishImage = (imageId) => {
     setDishImages((previous) => {
@@ -802,7 +802,7 @@ function CreateDish({ onBack }) {
               Food Type
             </label>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-3 gap-3">
               {/* VEG */}
 
               <button
@@ -831,6 +831,21 @@ function CreateDish({ onBack }) {
               >
                 <span className="mr-2 inline-block h-3 w-3 rounded-full border border-red-500 bg-red-500" />
                 Non-Veg
+              </button>
+
+              {/* Null */}
+
+              <button
+                type="button"
+                onClick={() => setFoodType(null)}
+                className={`rounded-xl border px-4 py-3 font-medium transition ${
+                  foodType === null
+                    ? "border-red-500 bg-red-500/15 text-red-400"
+                    : "border-[#293647] bg-[#111D2C] text-gray-300 hover:border-red-500/50"
+                }`}
+              >
+                <span className="mr-2 inline-block h-3 w-3 rounded-full border border-blue-500 bg-blue-500" />
+                None
               </button>
             </div>
           </div>

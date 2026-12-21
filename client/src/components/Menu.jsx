@@ -13,6 +13,7 @@ import desert2 from "../assets/Desert 2.png";
 import fries1 from "../assets/Fries 1.png";
 import fries2 from "../assets/Fries 2.png";
 import kabab1 from "../assets/Kabab 1.png";
+import kabab2 from "../assets/Kabab 2.png";
 import kunafa1 from "../assets/Kunafa 1.png";
 import kunafa2 from "../assets/Kunafa 2.png";
 import maggie1 from "../assets/Maggie 1.png";
@@ -35,7 +36,6 @@ import shakes1 from "../assets/Shakes 1.png";
 import shakes2 from "../assets/Shakes 2.png";
 import shakes3 from "../assets/Shakes 3.png";
 import shakes4 from "../assets/Shakes 4.png";
-import shakes5 from "../assets/Shakes 5.png";
 import shawarma1 from "../assets/Shawarma 1.png";
 import shawarma2 from "../assets/Shawarma 2.png";
 import tea1 from "../assets/Tea 1.png";
@@ -65,13 +65,13 @@ const MENU_IMAGES = {
   Maggie: [maggie1, maggie2, maggie3],
   "Pasta|Chicken": [pasta1],
   "Pasta|Veg": [pasta2],
-  Kabab: [kabab1],
+  Kabab: [kabab1, kabab2],
   Boneless: [boneless1, boneless2],
   Kunafa: [kunafa1, kunafa2],
-  Shakes: [shakes1, shakes2, shakes3, shakes4, shakes5],
+  Shakes: [shakes1, shakes2, shakes3, shakes4],
   "Boba Special": [boba1],
   Mojito: [mojito1],
-  "Coffee & Tea (Dikashan)": [coffee1, tea1],
+  "Coffee & Tea (Dikashan)": [tea1, coffee1],
   Desert: [desert1, desert2],
 };
 
@@ -565,7 +565,7 @@ function Menu({
         }`}
       >
         {images.length > 0 && (
-          <div className="flex w-[32%] min-w-0 shrink-0 flex-col items-center justify-center gap-2 self-center sm:w-[36%]">
+          <div className="flex w-[35%] min-w-0 shrink-0 flex-col items-center justify-center gap-2 self-center sm:w-[36%]">
             {images.map((image, index) => (
               <div
                 key={`${blockKey}-image-${index}`}
@@ -574,7 +574,7 @@ function Menu({
                 <img
                   src={image}
                   alt={`${categoryTitle} ${title} menu image ${index + 1}`}
-                  className="block h-[78px] w-full rounded-[8px] object-cover sm:h-[105px] lg:h-[125px] 2xl:h-[140px]"
+                  className="block h-[130px] w-full rounded-[8px] object-cover sm:h-[120px] lg:h-[140px] 2xl:h-[150px]"
                   loading="lazy"
                 />
               </div>
