@@ -1,8 +1,13 @@
+
 const multer = require("multer");
 const path = require("path");
 const fs = require("fs");
 
-const uploadDirectory = path.join(process.cwd(), "uploads", "menu");
+const uploadDirectory = path.join(
+  "/tmp",
+  "uploads",
+  "menu"
+);
 
 fs.mkdirSync(uploadDirectory, { recursive: true });
 
