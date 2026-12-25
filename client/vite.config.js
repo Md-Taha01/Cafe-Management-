@@ -8,10 +8,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
     VitePWA({
-      strategies: "injectManifest",
-      srcDir: "src",
-      filename: "sw.js",
-      injectRegister: null,
+      strategies: "generateSW",
       registerType: "autoUpdate",
       manifest: {
         name: "Owl's Cafe",
@@ -30,9 +27,6 @@ export default defineConfig({
             type: "image/png",
           },
         ],
-      },
-      injectManifest: {
-        globPatterns: ["**/*.{js,css,html,ico,png,svg,webp,woff2}"],
       },
     }),
   ],
