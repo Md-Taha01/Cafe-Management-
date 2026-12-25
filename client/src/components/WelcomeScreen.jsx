@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
 import owlsLogo from "../assets/owlsLogo.png";
 import owls_img from "../assets/Owls_img.jpeg";
-import owls_img-1 from "../assets/Owls_img-1.jpeg";
-import owls_img-2 from "../assets/Owls_img-2.jpeg";
-import owls_img-3 from "../assets/Owls_img-3.jpeg";
+// import owls_img-1 from "../assets/Owls_img-1.jpeg";
+// import owls_img-2 from "../assets/Owls_img-2.jpeg";
+// import owls_img-3 from "../assets/Owls_img-3.jpeg"
 
 const MAPS_URL = "https://maps.app.goo.gl/hUerRDvyJSM76vaP6";
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
@@ -531,7 +531,7 @@ function WelcomeScreen({ onScanQR, onEvent }) {
             <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-4">
               <div className="col-span-2 overflow-hidden rounded-2xl sm:col-span-1">
                 <img
-                  src={owls_img-3}
+                  src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80"
                   alt="Cozy restaurant interior"
                   loading="lazy"
                   className="h-56 w-full object-cover transition duration-500 hover:scale-105 sm:h-72"
@@ -539,7 +539,7 @@ function WelcomeScreen({ onScanQR, onEvent }) {
               </div>
               <div className="overflow-hidden rounded-2xl">
                 <img
-                  src={owls_img-2}
+                  src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=900&q=80"
                   alt="Freshly prepared food"
                   loading="lazy"
                   className="h-56 w-full object-cover transition duration-500 hover:scale-105 sm:h-72"
@@ -555,7 +555,7 @@ function WelcomeScreen({ onScanQR, onEvent }) {
               </div>
               <div className="overflow-hidden rounded-2xl sm:col-span-1 col-span-2">
                 <img
-                  src={owls_img-1}
+                  src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=80"
                   alt="Cafe seating and coffee"
                   loading="lazy"
                   className="h-56 w-full object-cover transition duration-500 hover:scale-105 sm:h-72"
