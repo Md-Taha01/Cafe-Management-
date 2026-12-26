@@ -2,10 +2,12 @@
 const dns = require("dns");
 dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
-const mongoose = require("mongoose");
+const http = require("http");
 const express = require("express");
 const cors = require("cors");
 const path = require("path");
+const { Server } = require("socket.io");
+
 require("dotenv").config();
 
 const connectDB = require("./config/db");
@@ -30,9 +32,6 @@ app.use(
   express.static(path.join(__dirname, "uploads"))
 );
 
-// Database connection
-connectDB();
-
 // Root route
 app.get("/", (req, res) => {
   res.json({
@@ -49,5 +48,52 @@ app.use("/api/notifications", notificationRoutes);
 app.use("/api/events", eventBookingRoutes);
 app.use("/api/feedback", feedbackRoutes);
 
-// Export Express app for Vercel
+// HTTP server
+const httpServer = http.createServer(app);
+
+// Socket.IO
+const io = new Server(httpServer, {
+  cors: {
+    origin: "*",
+    methods: ["GET", "POST", "PUT", "DELETE"],
+  },
+});
+
+app.set("io", io);
+
+// Socket events
+io.on("connection", (socket) => {
+  console.log(`Client connected: ${socket.id}`);
+
+  socket.on("joinOrder", (orderId) => {
+    if (!orderId) return;
+
+    socket.join(`order_${orderId}`);
+    console.log(`Socket ${socket.id} joined order_${orderId}`);
+  });
+
+  socket.on("joinStaff", () => {
+    socket.join("staff");
+    console.log(`Staff socket ${socket.id} joined staff room`);
+  });
+
+  socket.on("disconnect", () => {
+    console.log(`Client disconnected: ${socket.id}`);
+  });
+});
+
+// Start server
+const PORT = process.env.PORT || 5000;
+
+connectDB()
+  .then(() => {
+    httpServer.listen(PORT, "0.0.0.0", () => {
+      console.log(`Owls Cafe API running on port ${PORT} 🦉`);
+    });
+  })
+  .catch((error) => {
+    console.error("Server startup failed:", error);
+    process.exit(1);
+  });
+
 module.exports = app;
