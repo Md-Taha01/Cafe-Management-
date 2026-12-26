@@ -1,8 +1,8 @@
-# 🦉 Owls Cafe – Restaurant Management System
+# Owls Cafe – Restaurant Management System
 
 Owls Cafe is a full-stack restaurant management system built using the MERN stack. It provides an easy food ordering experience for customers and management tools for restaurant staff, chefs, and administrators.
 
-## 🚀 Features
+## Features
 
 - **QR-Based Ordering:** Customers can scan a QR code and order food using their Hut number.
 - **Online Menu:** Browse food categories and available dishes.
@@ -13,7 +13,7 @@ Owls Cafe is a full-stack restaurant management system built using the MERN stac
 - **Event Booking:** Customers can submit event booking requests.
 - **Real-Time Updates:** Live communication using Socket.IO.
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 **Frontend:**
 - React.js
@@ -31,7 +31,7 @@ Owls Cafe is a full-stack restaurant management system built using the MERN stac
 - Git & GitHub
 - Vercel
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
 Owls/
@@ -42,7 +42,7 @@ Owls/
 └── README.md
 ```
 
-## ⚙️ Installation & Setup
+## Installation & Setup
 
 **1. Clone the repository**
 
@@ -102,11 +102,11 @@ cd staff-client
 npm run dev
 ```
 
-## 🎯 Project Goal
+## Project Goal
 
 The goal of Owls Cafe is to simplify restaurant operations by bringing customer ordering, kitchen management, staff activities, and administration together in one platform.
 
-## 👨‍💻 Developer
+## Developer
 
 **Taha Siddiqui**
 
@@ -114,4 +114,4 @@ GitHub: [Md-Taha01](https://github.com/Md-Taha01)
 
 ---
 
-*Built with ❤️ using the MERN Stack.*
+*Built with using the MERN Stack.*
