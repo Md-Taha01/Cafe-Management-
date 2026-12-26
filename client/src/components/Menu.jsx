@@ -168,7 +168,11 @@ function Menu({
     // REAL-TIME MENU UPDATES
     // =================================
 
-    const socket = io(API_URL);
+    const socket = io(API_URL, {
+      path: "/socket.io",
+      transports: ["websocket", "polling"],
+      reconnection: true,
+    });
 
     const handleMenuUpdated = () => {
       // Refetch from MongoDB after an admin creates,
@@ -220,11 +224,11 @@ function Menu({
 
     const categorySection = menuDish.find(
       (section) =>
-        (section.category || "").trim().toLowerCase() === itemCategory
+        (section.category || "").trim().toLowerCase() === itemCategory,
     );
 
     const groupNameMatches = (categorySection?.groups || []).some((group) =>
-      (group.name || "").trim().toLowerCase().includes(searchText)
+      (group.name || "").trim().toLowerCase().includes(searchText),
     );
 
     const matchesSearch =
@@ -254,8 +258,7 @@ function Menu({
 
       // When a search exactly targets a configured group, show every dish
       // in that group according to the group definition.
-      const groupSearchMatch =
-        searchText && groupName.includes(searchText);
+      const groupSearchMatch = searchText && groupName.includes(searchText);
 
       if (section.category === "Pizza") {
         const expectedType =
@@ -335,11 +338,12 @@ function Menu({
       // Keep a category visible for direct dish matches, category matches,
       // or searches matching one of its configured group names.
       const categoryItems = menuData.filter(
-        (item) => (item.category || "").toLowerCase() ===
-          (section.category || "").toLowerCase()
+        (item) =>
+          (item.category || "").toLowerCase() ===
+          (section.category || "").toLowerCase(),
       );
       const groupNameMatches = (section.groups || []).some((group) =>
-        (group.name || "").trim().toLowerCase().includes(searchText)
+        (group.name || "").trim().toLowerCase().includes(searchText),
       );
 
       return (
@@ -353,7 +357,7 @@ function Menu({
       // Only backend dishes that match the current
       // search/category filter.
       const categoryItems = menuData.filter(
-        (item) => item.category === section.category
+        (item) => item.category === section.category,
       );
 
       const categorySearchMatch =
@@ -361,7 +365,7 @@ function Menu({
         (section.category || "").trim().toLowerCase().includes(searchText);
 
       const groupSearchMatch = (section.groups || []).some((group) =>
-        (group.name || "").trim().toLowerCase().includes(searchText)
+        (group.name || "").trim().toLowerCase().includes(searchText),
       );
 
       // If searching a category/group label, feed all category dishes into
