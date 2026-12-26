@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const API_URL = "http://localhost:5000";
+const API_URL = "https://cafe-management-of7x.onrender.com";
 
 function CreateDish({ onBack }) {
   const [category, setCategory] = useState("");

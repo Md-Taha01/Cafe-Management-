@@ -23,7 +23,7 @@ function NotificationPanel({ onClose }) {
 
   try {
     const response = await fetch(
-      "http://localhost:5000/api/notifications/broadcast",
+      "https://cafe-management-of7x.onrender.com/api/notifications/broadcast",
       {
         method: "POST",
         headers: {

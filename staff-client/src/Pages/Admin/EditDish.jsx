@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 
-const API_URL = "http://localhost:5000";
+const API_URL = "https://cafe-management-of7x.onrender.com";
 
 function EditDish({ onBack }) {
   const [menuItems, setMenuItems] = useState([]);

@@ -75,7 +75,7 @@ const MENU_IMAGES = {
   Desert: [desert1, desert2],
 };
 
-const API_URL = "http://localhost:5000";
+const API_URL = "https://cafe-management-of7x.onrender.com";
 
 function Menu({
   HutsNumber,

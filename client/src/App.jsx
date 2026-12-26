@@ -240,7 +240,7 @@ function App() {
     const checkOrderStatus = async () => {
       try {
         const response = await fetch(
-          `http://localhost:5000/api/orders/${currentOrderId}`
+          `https://cafe-management-of7x.onrender.com/api/orders/${currentOrderId}`
         );
 
         const result = await response.json();
@@ -521,7 +521,7 @@ function App() {
       // The backend still performs its own validation when creating the order.
 
       const menuResponse = await fetch(
-        "http://localhost:5000/api/menu"
+        "https://cafe-management-of7x.onrender.com/api/menu"
       );
 
       if (menuResponse.ok) {
@@ -566,7 +566,7 @@ function App() {
       // ---------------------------------
 
       const response = await fetch(
-        "http://localhost:5000/api/orders",
+        "https://cafe-management-of7x.onrender.com/api/orders",
         {
           method: "POST",
 

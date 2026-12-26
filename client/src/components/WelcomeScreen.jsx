@@ -6,7 +6,7 @@ import owls_img from "../assets/Owls_img.jpeg";
 // import owls_img-3 from "../assets/Owls_img-3.jpeg"
 
 const MAPS_URL = "https://maps.app.goo.gl/hUerRDvyJSM76vaP6";
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_URL = import.meta.env.VITE_API_URL || "https://cafe-management-of7x.onrender.com";
 const PHONE_NUMBER = "+918055298080";
 const CAFE_EMAIL = "";
 const CAFE_ADDRESS =

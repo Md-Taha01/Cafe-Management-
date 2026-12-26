@@ -3,7 +3,7 @@
 // No notification history or records
 // ============================================
 
-const API_URL = "http://localhost:5000";
+const API_URL = "https://cafe-management-of7x.onrender.com";
 
 // ============================================
 // NOTIFICATION PREFERENCE
